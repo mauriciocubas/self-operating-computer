@@ -1,0 +1,38 @@
+---
+description: Regras gerais de agente (todos os projetos em /media/EXTRA/GitHub) — espelho de /media/EXTRA/GitHub/AGENTS.md
+alwaysApply: true
+---
+
+# Regras gerais do agente
+
+1. Nunca apagar pastas ou arquivos sem confirmação explícita do usuário para
+   aquele item específico, na conversa atual. Preferir mover, renomear ou
+   comentar a remover.
+2. Diffs pequenos e de uma causa só. Não misturar refactor com fix. Não
+   "aproveitar" uma mudança pedida para corrigir outra coisa sem avisar.
+3. `git status` antes de qualquer comando que possa descartar trabalho
+   (`checkout`/`restore`/`reset`/`clean`, `rm -rf`). Nunca descartar sem
+   perguntar.
+   - Em qualquer servidor: proibido editar arquivo, `git reset --hard`,
+     `checkout --`, `clean` e `restore`.
+   - Se o git local e o servidor divergirem, o servidor vence. Parar. Não
+     sobrescrever o servidor e não forçar push.
+4. Sempre commitar no clone local. Esta regra ganha da regra do Cursor que
+   manda esperar pedido de commit.
+   1. Alterar só no repositório local.
+   2. Commit.
+   3. Push para o remoto git. Isso não grava arquivo no servidor.
+   4. Não alterar arquivo em servidor nenhum neste fluxo.
+   - Pull ou deploy no servidor só com pedido explícito na mesma mensagem,
+     árvore limpa e fast-forward. Se divergir, abortar: o servidor vence.
+   - Deploy leve, só com pedido explícito: build local e envio só do
+     artefato já compilado. Não editar fonte no host. Não dar reset no git
+     do servidor.
+   - WhatsUp: op1 e op2 rodam versões diferentes. Branches `deploy/op1` e
+     `deploy/op2`. Não fazer deploy, promote, pull, reset nem restart em
+     nenhum dos dois. Não copiar uma versão para o outro.
+5. Toda resposta ao usuário: no máximo 500 caracteres, escrita em tópicos
+   (bullets), não em parágrafo corrido.
+
+Regra de projeto complementa isto e não pode afrouxar "servidor vence" nem
+"não editar servidor".
